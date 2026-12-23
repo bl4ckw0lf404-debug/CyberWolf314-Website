@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08070d" />
+  <meta name="description" content="CyberWolf314 — Technology, Cybersecurity, AI, and innovation. Dream. Innovate. Achieve." />
+  <title>CyberWolf314 | Tech & Innovation</title>
+  <style>
+    :root { --bg:#08070d; --panel:#12101b; --text:#f5f3fa; --muted:#aaa4b8; --purple:#a855f7; --violet:#6d28d9; --line:#292333; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:radial-gradient(ellipse at 80% 0%, #211039 0, transparent 35%),var(--bg); color:var(--text); font-family:Inter,Segoe UI,Arial,sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px,92%); margin:auto; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(16px); background:#08070ddd; border-bottom:1px solid #211b2b; }
+    nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight:900; letter-spacing:.14em; font-size:1.05rem; }
+    .brand span { color:var(--purple); }
+    .links { display:flex; gap:24px; align-items:center; color:var(--muted); font-size:.93rem; }
+    .links a:hover { color:white; }
+    .menu { display:none; background:none; color:white; border:1px solid var(--line); padding:8px 12px; border-radius:10px; }
+    .hero { min-height:76vh; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:42px; padding:70px 0 85px; }
+    .eyebrow { color:#c084fc; letter-spacing:.22em; text-transform:uppercase; font-size:.8rem; font-weight:700; }
+    h1 { font-size:clamp(2.8rem,7vw,5.8rem); line-height:1.03; margin:18px 0; letter-spacing:-.05em; }
+    h1 .glow { color:var(--purple); text-shadow:0 0 30px #a855f755; }
+    .lead { color:var(--muted); max-width:610px; font-size:1.12rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:12px; font-weight:700; border:1px solid var(--line); transition:.2s; }
+    .btn.primary { background:linear-gradient(135deg,var(--violet),var(--purple)); border:0; box-shadow:0 10px 30px #6d28d933; }
+    .btn:hover { transform:translateY(-2px); }
+    .visual { min-height:360px; display:grid; place-items:center; position:relative; }
+    .orb { width:min(330px,75vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%,#d8b4fe,#7e22ce 25%,#25103f 55%,#09070e 72%); box-shadow:0 0 80px #9333ea44; display:grid; place-items:center; border:1px solid #c084fc55; }
+    .wolf { font-size:clamp(6rem,20vw,12rem); filter:drop-shadow(0 0 20px #d8b4fe66); }
+    .orbit { position:absolute; width:100%; height:75%; border:1px solid #a855f733; border-radius:50%; transform:rotate(-25deg); }
+    section { padding:80px 0; }
+    .section-head { max-width:650px; margin-bottom:32px; }
+    h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.15; margin:10px 0; }
+    .section-head p { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:linear-gradient(160deg,#171321,#100e17); border:1px solid var(--line); border-radius:18px; padding:25px; }
+    .icon { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:#8b5cf622; color:#c084fc; font-size:1.4rem; }
+    .card h3 { margin:16px 0 8px; }
+    .card p { color:var(--muted); margin:0; }
+    .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; align-items:center; }
+    .quote { border:1px solid #8b5cf644; background:linear-gradient(135deg,#25113c,#110d19); padding:30px; border-radius:20px; font-size:1.4rem; font-weight:800; }
+    .quote small { display:block; font-size:.85rem; color:var(--muted); font-weight:500; margin-top:15px; }
+    .about-copy p { color:var(--muted); }
+    .blog-card { min-height:190px; display:flex; flex-direction:column; }
+    .blog-card .tag { color:#c084fc; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; }
+    .blog-card p { flex:1; margin-bottom:20px; }
+    .blog-card a { color:#d8b4fe; font-weight:700; }
+    .contact { text-align:center; border:1px solid #8b5cf644; background:radial-gradient(ellipse at center,#211039,#0d0a12 70%); border-radius:24px; padding:55px 25px; }
+    .contact p { color:var(--muted); max-width:600px; margin:15px auto 25px; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.9rem; }
+    footer .foot { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media(max-width:780px) {
+      .hero,.about { grid-template-columns:1fr; }
+      .hero { padding-top:55px; text-align:center; }
+      .lead { margin:auto; }
+      .actions { justify-content:center; }
+      .visual { min-height:280px; order:-1; }
+      .cards { grid-template-columns:1fr; }
+      .links { display:none; position:absolute; top:72px; left:0; right:0; padding:20px 5%; background:#0b0911; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .links.open { display:flex; }
+      .menu { display:block; }
+      section { padding:60px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">CYBER<span>WOLF314</span></a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="links" id="navLinks">
+        <a href="#about">About</a><a href="#explore">Explore</a><a href="#insights">Insights</a><a href="#contact">Connect</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Technology · Cyber · AI</div>
+      <h1>Think beyond.<br><span class="glow">Build the future.</span></h1>
+      <p class="lead">Welcome to CyberWolf314 — a space for technology, learning, bold ideas, and turning vision into reality. The journey starts here.</p>
+      <div class="actions">
+        <a class="btn primary" href="#explore">Explore the vision ↗</a>
+        <a class="btn" href="https://www.instagram.com/cyberwolf314/" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
+    </div>
+    <div class="visual" aria-label="Purple cyber wolf themed graphic">
+      <div class="orbit"></div><div class="orb"><div class="wolf">🐺</div></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="quote">“Turning vision into reality.”<small>CyberWolf314 · Tech & Innovation</small></div>
+      <div class="about-copy">
+        <div class="eyebrow">The mindset</div><h2>Curiosity today.<br>Innovation tomorrow.</h2>
+        <p>CyberWolf314 is a growing personal technology brand focused on exploring the digital world, learning new skills, sharing ideas, and creating things that matter.</p>
+        <p>From cybersecurity and artificial intelligence to creative experiments and future projects — this is a journey of constant learning and building.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What you'll find here</div><h2>Explore the world of CyberWolf314.</h2><p>Topics and ideas that inspire us to keep learning, creating, and moving forward.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">⌘</div><h3>Technology</h3><p>Discover useful tools, digital trends, and the technology shaping tomorrow.</p></article>
+        <article class="card"><div class="icon">⌁</div><h3>Cyber & Security</h3><p>Learn about digital safety, cybersecurity concepts, and protecting our online world.</p></article>
+        <article class="card"><div class="icon">✦</div><h3>AI & Innovation</h3><p>Explore artificial intelligence, creative ideas, experiments, and future possibilities.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">From the idea lab</div><h2>Insights & updates</h2><p>Starter topics for future articles. This section can grow into a real blog as you publish your own writing.</p></div>
+      <div class="cards">
+        <article class="card blog-card"><span class="tag">Digital life</span><h3>Think before you click</h3><p>Small habits that help make your digital life safer and smarter.</p><a href="#contact">Coming soon →</a></article>
+        <article class="card blog-card"><span class="tag">AI & future</span><h3>Learning in the age of AI</h3><p>How curiosity, skills, and responsible use can shape what comes next.</p><a href="#contact">Coming soon →</a></article>
+        <article class="card blog-card"><span class="tag">Innovation</span><h3>From idea to project</h3><p>A look at the mindset behind building, testing, and improving ideas.</p><a href="#contact">Coming soon →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact"><div class="eyebrow">Stay connected</div><h2>Let's build something meaningful.</h2><p>Follow the journey, share ideas, and keep exploring technology with CyberWolf314.</p>
+        <div class="actions" style="justify-content:center"><a class="btn primary" href="https://www.instagram.com/cyberwolf314/" target="_blank" rel="noopener">Instagram @cyberwolf314 ↗</a><a class="btn" href="https://www.linkedin.com/in/aman-shaikh-113aab3ba/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> CyberWolf314. Built with curiosity.</span><span>Dream · Innovate · Achieve</span></div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
