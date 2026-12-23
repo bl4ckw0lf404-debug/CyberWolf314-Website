@@ -1,149 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#08070d" />
-  <meta name="description" content="CyberWolf314 — Technology, Cybersecurity, AI, and innovation. Dream. Innovate. Achieve." />
-  <title>CyberWolf314 | Tech & Innovation</title>
-  <style>
-    :root { --bg:#08070d; --panel:#12101b; --text:#f5f3fa; --muted:#aaa4b8; --purple:#a855f7; --violet:#6d28d9; --line:#292333; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:radial-gradient(ellipse at 80% 0%, #211039 0, transparent 35%),var(--bg); color:var(--text); font-family:Inter,Segoe UI,Arial,sans-serif; line-height:1.6; }
-    a { color:inherit; text-decoration:none; }
-    .wrap { width:min(1120px,92%); margin:auto; }
-    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(16px); background:#08070ddd; border-bottom:1px solid #211b2b; }
-    nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { font-weight:900; letter-spacing:.14em; font-size:1.05rem; }
-    .brand span { color:var(--purple); }
-    .links { display:flex; gap:24px; align-items:center; color:var(--muted); font-size:.93rem; }
-    .links a:hover { color:white; }
-    .menu { display:none; background:none; color:white; border:1px solid var(--line); padding:8px 12px; border-radius:10px; }
-    .hero { min-height:76vh; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:42px; padding:70px 0 85px; }
-    .eyebrow { color:#c084fc; letter-spacing:.22em; text-transform:uppercase; font-size:.8rem; font-weight:700; }
-    h1 { font-size:clamp(2.8rem,7vw,5.8rem); line-height:1.03; margin:18px 0; letter-spacing:-.05em; }
-    h1 .glow { color:var(--purple); text-shadow:0 0 30px #a855f755; }
-    .lead { color:var(--muted); max-width:610px; font-size:1.12rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:12px; font-weight:700; border:1px solid var(--line); transition:.2s; }
-    .btn.primary { background:linear-gradient(135deg,var(--violet),var(--purple)); border:0; box-shadow:0 10px 30px #6d28d933; }
-    .btn:hover { transform:translateY(-2px); }
-    .visual { min-height:360px; display:grid; place-items:center; position:relative; }
-    .orb { width:min(330px,75vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%,#d8b4fe,#7e22ce 25%,#25103f 55%,#09070e 72%); box-shadow:0 0 80px #9333ea44; display:grid; place-items:center; border:1px solid #c084fc55; }
-    .wolf { font-size:clamp(6rem,20vw,12rem); filter:drop-shadow(0 0 20px #d8b4fe66); }
-    .orbit { position:absolute; width:100%; height:75%; border:1px solid #a855f733; border-radius:50%; transform:rotate(-25deg); }
-    section { padding:80px 0; }
-    .section-head { max-width:650px; margin-bottom:32px; }
-    h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.15; margin:10px 0; }
-    .section-head p { color:var(--muted); }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .card { background:linear-gradient(160deg,#171321,#100e17); border:1px solid var(--line); border-radius:18px; padding:25px; }
-    .icon { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:#8b5cf622; color:#c084fc; font-size:1.4rem; }
-    .card h3 { margin:16px 0 8px; }
-    .card p { color:var(--muted); margin:0; }
-    .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; align-items:center; }
-    .quote { border:1px solid #8b5cf644; background:linear-gradient(135deg,#25113c,#110d19); padding:30px; border-radius:20px; font-size:1.4rem; font-weight:800; }
-    .quote small { display:block; font-size:.85rem; color:var(--muted); font-weight:500; margin-top:15px; }
-    .about-copy p { color:var(--muted); }
-    .blog-card { min-height:190px; display:flex; flex-direction:column; }
-    .blog-card .tag { color:#c084fc; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; }
-    .blog-card p { flex:1; margin-bottom:20px; }
-    .blog-card a { color:#d8b4fe; font-weight:700; }
-    .contact { text-align:center; border:1px solid #8b5cf644; background:radial-gradient(ellipse at center,#211039,#0d0a12 70%); border-radius:24px; padding:55px 25px; }
-    .contact p { color:var(--muted); max-width:600px; margin:15px auto 25px; }
-    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.9rem; }
-    footer .foot { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    @media(max-width:780px) {
-      .hero,.about { grid-template-columns:1fr; }
-      .hero { padding-top:55px; text-align:center; }
-      .lead { margin:auto; }
-      .actions { justify-content:center; }
-      .visual { min-height:280px; order:-1; }
-      .cards { grid-template-columns:1fr; }
-      .links { display:none; position:absolute; top:72px; left:0; right:0; padding:20px 5%; background:#0b0911; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
-      .links.open { display:flex; }
-      .menu { display:block; }
-      section { padding:60px 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<meta name="description" content="CyberWolf314 — technology, cybersecurity, AI, bold ideas and projects built for the future.">
+<title>CyberWolf314 | Think Beyond. Build the Future.</title>
+<style>
+:root{--bg:#090611;--panel:#120d20;--panel2:#191128;--text:#f5f2fb;--muted:#b8afc9;--purple:#a855f7;--pink:#d946ef;--line:#342344;--glow:0 0 40px #8b35e533}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#24113c 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#090611eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:2px;font-size:1.35rem}.brand span,.gradient{background:linear-gradient(90deg,#c084fc,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:25px;align-items:center;color:var(--muted);font-size:.93rem}.links a:hover{color:white}
+.menu{display:none;background:transparent;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:12px}
+.hero{min-height:660px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:65px 0}
+.eyebrow{color:#c084fc;letter-spacing:4px;text-transform:uppercase;font-size:.82rem;font-weight:700}
+h1{font-size:clamp(3rem,7vw,5.6rem);line-height:1.02;letter-spacing:-3px;margin:18px 0}
+.lead{font-size:1.2rem;color:var(--muted);max-width:640px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:13px 20px;font-weight:750;border:1px solid var(--line);transition:.2s}
+.primary{background:linear-gradient(110deg,#7c3aed,#c026d3);border:0;box-shadow:var(--glow)}.btn:hover{transform:translateY(-3px)}
+.orb-wrap{display:grid;place-items:center;min-height:390px}
+.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:8rem;background:radial-gradient(circle at 35% 30%,#d8b4fe,#7e22ce 35%,#170b28 72%);border:1px solid #c084fc66;box-shadow:0 0 80px #a855f766,inset 0 0 50px #090611;position:relative}
+.orb:after{content:"";position:absolute;inset:-35px;border:1px solid #a855f755;border-radius:50%;transform:rotate(-22deg)}
+section{padding:78px 0}.section-head{max-width:720px;margin-bottom:30px}.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:8px 0}.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--glow)}
+.card h3{margin:10px 0 8px}.card p{color:var(--muted);margin-top:0}.symbol{font-size:1.7rem}.tag{display:inline-block;color:#d8b4fe;background:#32164b;border:1px solid #5b2d80;border-radius:99px;padding:4px 10px;font-size:.75rem;margin:4px 5px 0 0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.filter{background:#130d20;border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:99px}.filter.active,.filter:hover{background:#6b21a8;color:white;border-color:#a855f7}
+.blog-card{display:flex;flex-direction:column;min-height:260px}.blog-card .read{margin-top:auto;color:#d8b4fe;font-weight:700;padding-top:15px}
+.article{display:none;border:1px solid var(--line);background:#100b1b;border-radius:18px;padding:25px;margin-top:18px}.article.open{display:block}.article p{color:var(--muted)}
+.project{position:relative;overflow:hidden}.project:before{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-70px;background:#a855f733;filter:blur(25px)}
+.callout{background:linear-gradient(120deg,#25103b,#140b22);border:1px solid #63358b;border-radius:24px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#topBtn{position:fixed;right:18px;bottom:18px;background:#6b21a8;color:white;border:0;border-radius:12px;padding:10px 13px;display:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding:55px 0}.lead{margin:auto}.actions{justify-content:center}.orb-wrap{min-height:300px}.orb{font-size:6rem;width:260px}.grid{grid-template-columns:1fr}.links{display:none;position:absolute;top:76px;left:0;right:0;background:#090611;padding:22px;flex-direction:column;border-bottom:1px solid var(--line)}.links.show{display:flex}.menu{display:block}.callout{flex-direction:column;text-align:center}h1{letter-spacing:-1.5px}}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#home">CYBER<span>WOLF314</span></a>
-      <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
-      <div class="links" id="navLinks">
-        <a href="#about">About</a><a href="#explore">Explore</a><a href="#insights">Insights</a><a href="#contact">Connect</a>
-      </div>
-    </nav>
-  </div>
-</header>
+<header><div class="wrap nav"><a class="brand" href="#home">CYBER<span>WOLF314</span></a><nav class="links" id="navLinks"><a href="#about">About</a><a href="#explore">Explore</a><a href="#journal">Journal</a><a href="#projects">Projects</a><a href="#connect">Connect</a></nav><button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button></div></header>
 <main>
-  <div class="wrap hero" id="home">
-    <div>
-      <div class="eyebrow">Technology · Cyber · AI</div>
-      <h1>Think beyond.<br><span class="glow">Build the future.</span></h1>
-      <p class="lead">Welcome to CyberWolf314 — a space for technology, learning, bold ideas, and turning vision into reality. The journey starts here.</p>
-      <div class="actions">
-        <a class="btn primary" href="#explore">Explore the vision ↗</a>
-        <a class="btn" href="https://www.instagram.com/cyberwolf314/" target="_blank" rel="noopener">Follow on Instagram</a>
-      </div>
-    </div>
-    <div class="visual" aria-label="Purple cyber wolf themed graphic">
-      <div class="orbit"></div><div class="orb"><div class="wolf">🐺</div></div>
-    </div>
-  </div>
-
-  <section id="about">
-    <div class="wrap about">
-      <div class="quote">“Turning vision into reality.”<small>CyberWolf314 · Tech & Innovation</small></div>
-      <div class="about-copy">
-        <div class="eyebrow">The mindset</div><h2>Curiosity today.<br>Innovation tomorrow.</h2>
-        <p>CyberWolf314 is a growing personal technology brand focused on exploring the digital world, learning new skills, sharing ideas, and creating things that matter.</p>
-        <p>From cybersecurity and artificial intelligence to creative experiments and future projects — this is a journey of constant learning and building.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="explore">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">What you'll find here</div><h2>Explore the world of CyberWolf314.</h2><p>Topics and ideas that inspire us to keep learning, creating, and moving forward.</p></div>
-      <div class="cards">
-        <article class="card"><div class="icon">⌘</div><h3>Technology</h3><p>Discover useful tools, digital trends, and the technology shaping tomorrow.</p></article>
-        <article class="card"><div class="icon">⌁</div><h3>Cyber & Security</h3><p>Learn about digital safety, cybersecurity concepts, and protecting our online world.</p></article>
-        <article class="card"><div class="icon">✦</div><h3>AI & Innovation</h3><p>Explore artificial intelligence, creative ideas, experiments, and future possibilities.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="insights">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">From the idea lab</div><h2>Insights & updates</h2><p>Starter topics for future articles. This section can grow into a real blog as you publish your own writing.</p></div>
-      <div class="cards">
-        <article class="card blog-card"><span class="tag">Digital life</span><h3>Think before you click</h3><p>Small habits that help make your digital life safer and smarter.</p><a href="#contact">Coming soon →</a></article>
-        <article class="card blog-card"><span class="tag">AI & future</span><h3>Learning in the age of AI</h3><p>How curiosity, skills, and responsible use can shape what comes next.</p><a href="#contact">Coming soon →</a></article>
-        <article class="card blog-card"><span class="tag">Innovation</span><h3>From idea to project</h3><p>A look at the mindset behind building, testing, and improving ideas.</p><a href="#contact">Coming soon →</a></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact"><div class="eyebrow">Stay connected</div><h2>Let's build something meaningful.</h2><p>Follow the journey, share ideas, and keep exploring technology with CyberWolf314.</p>
-        <div class="actions" style="justify-content:center"><a class="btn primary" href="https://www.instagram.com/cyberwolf314/" target="_blank" rel="noopener">Instagram @cyberwolf314 ↗</a><a class="btn" href="https://www.linkedin.com/in/aman-shaikh-113aab3ba/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-      </div>
-    </div>
-  </section>
-</main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> CyberWolf314. Built with curiosity.</span><span>Dream · Innovate · Achieve</span></div></footer>
+<section class="wrap hero" id="home"><div><div class="eyebrow">Technology · Cyber · AI</div><h1>Think beyond.<br><span class="gradient">Build the future.</span></h1><p class="lead">Welcome to CyberWolf314 — a digital space for technology, cybersecurity, artificial intelligence, learning, and turning bold ideas into real projects.</p><div class="actions"><a class="btn primary" href="#explore">Explore the vision ↗</a><a class="btn" href="https://www.instagram.com/cyberwolf314/" target="_blank" rel="noopener">Follow on Instagram ↗</a></div></div><div class="orb-wrap"><div class="orb" aria-label="CyberWolf symbol">🐺</div></div></section>
+<section class="wrap" id="about"><div class="section-head"><div class="eyebrow">The mindset</div><h2>Curiosity is the <span class="gradient">starting point.</span></h2><p>CyberWolf314 is about learning how technology works, thinking independently, building useful things, and sharing the journey—not just the final result.</p></div><div class="grid"><article class="card"><div class="symbol">⌘</div><h3>Learn with purpose</h3><p>Break complex topics into clear ideas and practical skills.</p><span class="tag">Learning</span><span class="tag">Growth</span></article><article class="card"><div class="symbol">🛡️</div><h3>Think cyber-safe</h3><p>Explore digital security, privacy, responsible testing, and safer online habits.</p><span class="tag">Cybersecurity</span><span class="tag">Ethics</span></article><article class="card"><div class="symbol">⚡</div><h3>Build what matters</h3><p>Turn concepts into prototypes, experiments, and projects that solve real problems.</p><span class="tag">Innovation</span><span class="tag">Projects</span></article></div></section>
+<section class="wrap" id="explore"><div class="section-head"><div class="eyebrow">Explore</div><h2>Three worlds. <span class="gradient">One curious mind.</span></h2><p>Choose a field to explore the topics and ideas featured on CyberWolf314.</p></div><div class="filters" id="topicFilters"><button class="filter active" data-filter="all">All topics</button><button class="filter" data-filter="tech">Technology</button><button class="filter" data-filter="cyber">Cybersecurity</button><button class="filter" data-filter="ai">AI & future</button></div><div class="grid" id="topicGrid"><article class="card topic" data-topic="tech"><div class="symbol">💻</div><h3>Technology</h3><p>Software, coding, digital tools, and the systems shaping tomorrow.</p></article><article class="card topic" data-topic="cyber"><div class="symbol">🔐</div><h3>Cybersecurity</h3><p>Security fundamentals, privacy, threat awareness, and ethical defense.</p></article><article class="card topic" data-topic="ai"><div class="symbol">🤖</div><h3>Artificial Intelligence</h3><p>AI concepts, machine learning, responsible innovation, and future possibilities.</p></article></div></section>
+<section class="wrap" id="journal"><div class="section-head"><div class="eyebrow">The journal</div><h2>Ideas worth <span class="gradient">exploring.</span></h2><p>Short starter articles. Tap “Read article” to expand them right here.</p></div><div class="grid"><article class="card blog-card"><span class="tag">Cybersecurity · Beginner</span><h3>Cybersecurity starts with everyday habits</h3><p>Digital safety is not only about advanced tools. It begins with awareness and small, consistent choices.</p><button class="btn read" data-article="article1">Read article ↓</button></article><article class="card blog-card"><span class="tag">AI · Concepts</span><h3>AI, machine learning, and the difference</h3><p>A simple way to understand how these terms relate—and why the distinction matters.</p><button class="btn read" data-article="article2">Read article ↓</button></article><article class="card blog-card"><span class="tag">Building · Mindset</span><h3>From an idea to a working prototype</h3><p>Make a project manageable by starting with a clear problem and a small first version.</p><button class="btn read" data-article="article3">Read article ↓</button></article></div>
+<div class="article" id="article1"><h3>Cybersecurity starts with everyday habits</h3><p>Cybersecurity is the practice of protecting devices, accounts, networks, and information from misuse. Strong unique passwords, multi-factor authentication, software updates, careful link checking, and privacy awareness are useful foundations. No single habit guarantees safety, but layers of protection make accounts and devices harder to compromise. Learn security through legal practice environments and always get permission before testing systems.</p></div>
+<div class="article" id="article2"><h3>AI, machine learning, and the difference</h3><p>Artificial intelligence is a broad field focused on building systems that perform tasks associated with intelligent behavior. Machine learning is one approach within AI: models learn patterns from examples or data rather than relying only on hand-written rules. AI systems can be useful, but they can also make mistakes, reflect bias, or expose private information. Understanding their limits is part of using them responsibly.</p></div>
+<div class="article" id="article3"><h3>From an idea to a working prototype</h3><p>Start by describing the problem in one sentence and identifying who experiences it. Next, define the smallest version that could demonstrate a solution. Sketch the flow, build one core feature, test it with a few people, and write down what failed or confused them. Improve based on evidence. A small, working prototype often teaches more than a huge plan that never gets tested.</p></div></section>
+<section class="wrap" id="projects"><div class="section-head"><div class="eyebrow">Project showcase</div><h2>Ideas becoming <span class="gradient">real builds.</span></h2><p>A showcase area for experiments, prototypes, and learning projects. Project details can be added as they are ready to share.</p></div><div class="grid"><article class="card project"><span class="tag">In development</span><h3>Science learning platform</h3><p>Exploring interactive ways to learn science through explanations, visualizations, and experiments.</p></article><article class="card project"><span class="tag">Concept</span><h3>Cyber learning lab</h3><p>A future collection of safe, beginner-friendly cybersecurity lessons and practice concepts.</p></article><article class="card project"><span class="tag">Ideas & prototypes</span><h3>Build log</h3><p>Updates on experiments, design decisions, lessons learned, and what comes next.</p></article></div></section>
+<section class="wrap" id="connect"><div class="callout"><div><div class="eyebrow">Join the journey</div><h2>Stay curious. <span class="gradient">Keep building.</span></h2><p style="color:var(--muted);margin-bottom:0">Follow the updates and explore the ideas behind the builds.</p></div><a class="btn primary" href="https://www.instagram.com/cyberwolf314/" target="_blank" rel="noopener">Connect on Instagram ↗</a></div></section>
+</main><footer><div class="wrap foot"><span>© <span id="year"></span> CyberWolf314 · Think beyond. Build the future.</span><a href="#home">Back to top ↑</a></div></footer><button id="topBtn" aria-label="Back to top">↑</button>
 <script>
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
-  document.getElementById('year').textContent = new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('show'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('show')));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.topic').forEach(card=>card.style.display=btn.dataset.filter==='all'||card.dataset.topic===btn.dataset.filter?'block':'none')}));
+document.querySelectorAll('[data-article]').forEach(btn=>btn.addEventListener('click',()=>{const article=document.getElementById(btn.dataset.article);article.classList.toggle('open');btn.textContent=article.classList.contains('open')?'Close article ↑':'Read article ↓';if(article.classList.contains('open'))article.scrollIntoView({behavior:'smooth',block:'nearest'})}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const topBtn=document.getElementById('topBtn');window.addEventListener('scroll',()=>topBtn.style.display=window.scrollY>500?'block':'none');topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
-</body>
-</html>
+</body></html>
